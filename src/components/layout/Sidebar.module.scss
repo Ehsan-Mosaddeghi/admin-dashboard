@@ -1,0 +1,33 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins";
+
+.sidebar {
+  &__container {
+    grid-row: 1 / -1;
+    background-color: $color-light;
+    padding: 3rem;
+  }
+  &__logo {
+    font-size: 4rem;
+    font-weight: 600;
+    margin-bottom: 6rem;
+    @include mixins.flex-center;
+  }
+
+  &__list {
+  }
+
+  &__item {
+    &:not(:last-child) {
+      margin-bottom: $space-sm;
+    }
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    padding: 1rem 1.5rem;
+    border-radius: $rounded-sm;
+  }
+}

@@ -10,7 +10,11 @@ html {
   font-size: 62.5%; // 1rem = 10px
 }
 
-body {
-  display: flex;
-  flex-direction: column;
+a,
+a:visited {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
 }

@@ -1,0 +1,23 @@
+@use "@/styles/variables" as *;
+
+.link {
+  color: $color-primary;
+  transition: all 0.2s;
+
+  &--active {
+    font-weight: 600;
+    background-color: $color-primary-light;
+  }
+
+  &--default {
+    color: $color-primary;
+  }
+
+  &--ghost {
+    color: $color-primary;
+
+    &:hover {
+      background-color: $color-primary-light;
+    }
+  }
+}

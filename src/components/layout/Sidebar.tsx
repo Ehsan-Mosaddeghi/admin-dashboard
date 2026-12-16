@@ -1,0 +1,58 @@
+import {
+  LuLayoutDashboard,
+  LuPackage,
+  LuShoppingCart,
+  LuUsers,
+} from "react-icons/lu";
+
+import styles from "./Sidebar.module.scss";
+import Link from "@/components/Link/Link";
+import { NavLink } from "react-router";
+
+function Sidebar() {
+  const menuItems = [
+    {
+      label: "Dashboard",
+      to: "/dashboard",
+      icon: <LuLayoutDashboard size={20} />,
+    },
+    {
+      label: "Products",
+      to: "/products",
+      icon: <LuPackage size={20} />,
+    },
+    {
+      label: "Orders",
+      to: "/orders",
+      icon: <LuShoppingCart size={20} />,
+    },
+    {
+      label: "Users",
+      to: "/users",
+      icon: <LuUsers size={20} />,
+    },
+  ];
+
+  const renderedItems = menuItems.map((item) => {
+    return (
+      <li className={styles.sidebar__item} key={item.label}>
+        <Link to={item.to} variant="ghost" className={styles.sidebar__link}>
+          {item.icon}
+          <span>{item.label}</span>
+        </Link>
+      </li>
+    );
+  });
+
+  return (
+    <div className={styles.sidebar__container}>
+      <Link to="/" className={styles.sidebar__logo}>
+        <span>LOGO</span>
+      </Link>
+
+      <ul className={styles.sidebar__list}>{renderedItems}</ul>
+    </div>
+  );
+}
+
+export default Sidebar;

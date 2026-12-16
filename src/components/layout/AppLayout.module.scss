@@ -1,0 +1,13 @@
+@use "@/styles/variables" as *;
+
+.container {
+  display: grid;
+  grid-template-columns: 26rem 1fr;
+  grid-template-rows: auto 1fr;
+  height: 100svh;
+}
+
+.main {
+  background-color: $color-light-2;
+  padding: 4rem;
+}
