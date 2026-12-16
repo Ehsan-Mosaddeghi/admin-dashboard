@@ -1,4 +1,6 @@
+@use "@/styles/variables" as *;
+
 .header {
-  background-color: #e0e0e0;
+  background-color: $color-light;
   padding: 2rem;
 }

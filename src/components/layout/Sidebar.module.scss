@@ -30,4 +30,8 @@
     padding: 1rem 1.5rem;
     border-radius: $rounded-sm;
   }
+
+  &__icon {
+    color: $color-primary;
+  }
 }

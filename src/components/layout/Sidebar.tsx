@@ -6,30 +6,29 @@ import {
 } from "react-icons/lu";
 
 import styles from "./Sidebar.module.scss";
-import Link from "@/components/Link/Link";
-import { NavLink } from "react-router";
+import Link from "@/components/link/Link";
 
 function Sidebar() {
   const menuItems = [
     {
       label: "Dashboard",
       to: "/dashboard",
-      icon: <LuLayoutDashboard size={20} />,
+      icon: <LuLayoutDashboard size={20} className={styles.sidebar__icon} />,
     },
     {
       label: "Products",
       to: "/products",
-      icon: <LuPackage size={20} />,
+      icon: <LuPackage size={20} className={styles.sidebar__icon} />,
     },
     {
       label: "Orders",
       to: "/orders",
-      icon: <LuShoppingCart size={20} />,
+      icon: <LuShoppingCart size={20} className={styles.sidebar__icon} />,
     },
     {
       label: "Users",
       to: "/users",
-      icon: <LuUsers size={20} />,
+      icon: <LuUsers size={20} className={styles.sidebar__icon} />,
     },
   ];
 

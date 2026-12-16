@@ -1,7 +1,6 @@
 @use "@/styles/variables" as *;
 
 .link {
-  color: $color-primary;
   transition: all 0.2s;
 
   &--active {
