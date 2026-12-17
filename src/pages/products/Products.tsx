@@ -24,7 +24,7 @@ function Products() {
         description="Here you can show products, delete and edit them"
       >
         <Button size="md" variant="outline">
-          New Product
+          Add New Product
         </Button>
       </PageHeader>
       <ProductsTable products={products} />
