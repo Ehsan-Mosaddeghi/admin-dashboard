@@ -13,9 +13,9 @@ function Modal({ title, children, onClose, isOpen }: ModalProps) {
     <div className={styles.overlay} onClick={onClose}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.modal__header}>
-          <h2>{title}</h2>
+          <h2 className="heading-secondary">{title}</h2>
           <Button onClick={onClose} variant="ghost">
-            <LuX size={24} />
+            <LuX size={20} />
           </Button>
         </div>
 
