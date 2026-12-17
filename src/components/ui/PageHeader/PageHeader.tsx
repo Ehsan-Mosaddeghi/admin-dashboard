@@ -1,15 +1,10 @@
-import type { ReactNode } from "react";
 import { LuArrowLeft } from "react-icons/lu";
+import { useNavigate } from "react-router";
 
 import styles from "./PageHeader.module.scss";
 import Button from "@/components/ui/Button/Button";
-import { useNavigate } from "react-router";
 
-interface PageHeaderProps {
-  title: string;
-  description?: string;
-  children?: ReactNode;
-}
+import type { PageHeaderProps } from "./PageHeader.types";
 
 function PageHeader({ title, description, children }: PageHeaderProps) {
   const navigate = useNavigate();

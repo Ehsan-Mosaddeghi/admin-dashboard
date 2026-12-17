@@ -1,20 +1,8 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
 import clsx from "clsx";
 
 import styles from "./Button.module.scss";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  children: ReactNode;
-  variant?:
-    | "primary"
-    | "secondary"
-    | "ghost"
-    | "outline"
-    | "destructive"
-    | "link"
-    | "icon";
-  size?: "sm" | "md" | "lg" | "xl";
-}
+import type { ButtonProps } from "./Button.types";
 
 function Button({ children, variant = "primary", size, ...rest }: ButtonProps) {
   return (
