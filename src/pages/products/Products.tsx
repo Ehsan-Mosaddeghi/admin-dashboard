@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import ProductsTable from "@/features/products/components/ProductsTable/ProductsTable";
+import Button from "@/components/ui/Button/Button";
 
 function Products() {
   const [products, setProducts] = useState([]);
@@ -21,7 +22,11 @@ function Products() {
       <PageHeader
         title="Products"
         description="Here you can show products, delete and edit them"
-      />
+      >
+        <Button size="md" variant="outline">
+          New Product
+        </Button>
+      </PageHeader>
       <ProductsTable products={products} />
     </>
   );

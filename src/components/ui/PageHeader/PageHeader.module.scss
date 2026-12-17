@@ -1,6 +1,10 @@
 @use "@/styles/variables" as *;
 
 .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
   .content-box {
     display: flex;
     align-items: center;
