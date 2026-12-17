@@ -12,9 +12,7 @@
     font-weight: 600;
     margin-bottom: 6rem;
     @include mixins.flex-center;
-  }
-
-  &__list {
+    color: $color-primary;
   }
 
   &__item {

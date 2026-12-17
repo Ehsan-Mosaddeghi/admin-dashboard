@@ -1,0 +1,9 @@
+@use "@/styles/variables" as *;
+
+.header {
+  .content-box {
+    display: flex;
+    align-items: center;
+    gap: $space-xl;
+  }
+}

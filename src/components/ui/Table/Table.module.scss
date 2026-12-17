@@ -1,0 +1,42 @@
+@use "@/styles/variables" as *;
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  &__container {
+    border-radius: $rounded-md;
+    overflow: hidden;
+    border: 1px solid $color-gray;
+  }
+
+  &__head {
+    background-color: $color-primary-light-3;
+  }
+
+  &__row {
+    box-shadow: 0 4px 4px rgba($color-dark, 0.5);
+
+    &:not(:last-child) {
+      border-bottom: 1px solid $color-gray;
+    }
+    &:nth-child(odd) {
+      background-color: $color-light;
+    }
+    &:nth-child(even) {
+      background-color: $color-light-2;
+    }
+  }
+
+  &__header-cell {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 400;
+    opacity: 0.5;
+    text-transform: uppercase;
+  }
+
+  &__cell {
+    padding: 12px 16px;
+  }
+}

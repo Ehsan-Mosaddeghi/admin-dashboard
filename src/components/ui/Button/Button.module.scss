@@ -1,0 +1,90 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins";
+
+.button {
+  @include mixins.flex-center;
+  border-radius: $rounded-sm;
+  cursor: pointer;
+  gap: $space-md;
+  border: inherit;
+  background-color: inherit;
+  transition: all 0.2s;
+
+  // VARIANT
+  &--primary {
+    background-color: $color-primary-light;
+    box-shadow: 0 4px 4px rgba($color-dark, 0.1);
+
+    &:hover:not(:disabled) {
+      background-color: $color-primary-light-2;
+    }
+  }
+
+  &--secondary {
+    background-color: $color-secondary-light;
+    box-shadow: 0 4px 4px rgba($color-dark, 0.1);
+
+    &:hover:not(:disabled) {
+      background-color: $color-secondary-dark;
+    }
+  }
+
+  &--ghost {
+    background-color: transparent;
+    &:hover:not(:disabled) {
+      background-color: $color-primary-light;
+    }
+  }
+
+  &--outline {
+    background-color: $color-primary-light;
+    border: 1px solid $color-primary-dark;
+    box-shadow: 0 4px 4px rgba($color-dark, 0.15);
+  }
+
+  &--destructive {
+    background-color: $color-danger;
+    color: $color-light;
+    font-weight: 600;
+    box-shadow: 0 4px 4px rgba($color-dark, 0.1);
+  }
+
+  &--link {
+    color: $color-primary;
+    &:hover:not(:disabled) {
+      text-decoration-line: underline;
+    }
+  }
+
+  // SIZE
+  &--sm {
+    padding: 0.4rem 0.6rem;
+    font-size: $font-sm;
+  }
+  &--md {
+    padding: 0.5rem 1.2rem;
+    font-size: $font-md;
+  }
+  &--lg {
+    padding: 0.6rem 1.4rem;
+    font-size: $font-lg;
+  }
+  &--xl {
+    padding: 0.7rem 2rem;
+    font-size: $font-xl;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary-dark;
+    outline-offset: 2px;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}

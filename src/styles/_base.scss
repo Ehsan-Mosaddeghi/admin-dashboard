@@ -1,3 +1,5 @@
+@use "@/styles/variables" as *;
+
 *,
 *::after,
 *::before {
@@ -8,6 +10,10 @@
 
 html {
   font-size: 62.5%; // 1rem = 10px
+}
+
+body {
+  color: $color-dark;
 }
 
 a,
