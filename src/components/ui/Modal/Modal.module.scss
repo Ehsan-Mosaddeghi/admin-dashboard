@@ -6,8 +6,9 @@
   inset: 0;
   z-index: 999;
   background-color: rgba($color-dark, 0.5);
-  @include mixins.flex-center;
+  backdrop-filter: blur(2px);
   animation: forwards visible 0.2s linear;
+  @include mixins.flex-center;
 }
 
 .modal {

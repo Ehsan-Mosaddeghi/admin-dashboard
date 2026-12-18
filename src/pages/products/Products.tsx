@@ -10,10 +10,7 @@ function Products() {
   const [products, setProducts] = useState([]);
   const [showModal, setShowModal] = useState(false);
 
-  const handleOpenModalClick = () => {
-    setShowModal(true);
-  };
-  const handleCloseModalClick = () => {
+  const handleCloseModal = () => {
     setShowModal(false);
   };
 
@@ -33,18 +30,14 @@ function Products() {
         title="Products"
         description="Here you can show products, delete and edit them"
       >
-        <Button size="md" variant="outline" onClick={handleOpenModalClick}>
+        <Button size="md" variant="outline" onClick={() => setShowModal(true)}>
           Add New Product
         </Button>
       </PageHeader>
       <ProductsTable products={products} />
 
-      <Modal
-        title="New Product"
-        isOpen={showModal}
-        onClose={handleCloseModalClick}
-      >
-        <CreateProductForm />
+      <Modal title="New Product" isOpen={showModal} onClose={handleCloseModal}>
+        <CreateProductForm onClose={handleCloseModal} />
       </Modal>
     </>
   );
