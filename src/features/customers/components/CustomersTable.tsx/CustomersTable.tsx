@@ -34,6 +34,11 @@ function CustomersTable({ customers }: { customers: Customer[] }) {
       header: "Address",
       cell: (user) => user.address.address,
     },
+    {
+      id: "role",
+      header: "Role",
+      cell: (user) => user.role,
+    },
   ];
 
   return <Table columns={columns} data={customers} />;
