@@ -2,7 +2,11 @@ import Input from "@/components/ui/Input/Input";
 import styles from "./CreateProductForm.module.scss";
 import Button from "@/components/ui/Button/Button";
 
-function CreateProductForm({ onClose }) {
+type CreateProductFormProps = {
+  onClose: () => void;
+};
+
+function CreateProductForm({ onClose }: CreateProductFormProps) {
   return (
     <form className={styles.form__container}>
       <Input
