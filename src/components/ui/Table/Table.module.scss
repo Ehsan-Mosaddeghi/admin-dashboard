@@ -15,15 +15,20 @@
   }
 
   &__row {
-    box-shadow: 0 4px 4px rgba($color-dark, 0.5);
+    background-color: $color-light;
+    transition: all 0.2s;
 
     &:not(:last-child) {
-      border-bottom: 1px solid $color-gray;
+      border-bottom: 1px solid $color-primary-light-3;
     }
-    &:nth-child(odd) {
-      background-color: $color-light;
-    }
-    &:nth-child(even) {
+    // &:nth-child(odd) {
+    //   background-color: $color-light;
+    // }
+    // &:nth-child(even) {
+    //   background-color: $color-light-2;
+    // }
+
+    &:hover {
       background-color: $color-light-2;
     }
   }
