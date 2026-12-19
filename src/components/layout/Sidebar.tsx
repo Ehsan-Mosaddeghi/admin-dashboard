@@ -6,7 +6,8 @@ import {
 } from "react-icons/lu";
 
 import styles from "./Sidebar.module.scss";
-import Link from "@/components/link/Link";
+import Link from "@/components/ui/Link/Link";
+import { NavLink } from "react-router";
 
 function Sidebar() {
   const menuItems = [
@@ -45,9 +46,9 @@ function Sidebar() {
 
   return (
     <div className={styles.sidebar__container}>
-      <Link to="/" className={styles.sidebar__logo}>
+      <NavLink to="/" className={styles.sidebar__logo}>
         <span>LOGO</span>
-      </Link>
+      </NavLink>
 
       <ul className={styles.sidebar__list}>{renderedItems}</ul>
     </div>

@@ -1,14 +1,9 @@
-import { NavLink, type NavLinkProps } from "react-router";
-import type { ReactNode } from "react";
-
-import styles from "./Link.module.scss";
+import { NavLink } from "react-router";
 import clsx from "clsx";
 
-interface LinkProps extends Omit<NavLinkProps, "children" | "className"> {
-  children: ReactNode;
-  className?: string;
-  variant?: "primary" | "default" | "ghost";
-}
+import styles from "./Link.module.scss";
+
+import type { LinkProps } from "./Link.types";
 
 function Link({
   children,

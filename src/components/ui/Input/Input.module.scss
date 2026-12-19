@@ -1,0 +1,51 @@
+@use "@/styles/variables" as *;
+
+.input-box {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  width: 100%;
+}
+
+.label {
+  width: fit-content;
+  font-size: $font-sm;
+  font-weight: 500;
+  color: $color-dark;
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.9rem;
+
+  font-family: inherit;
+  font-size: $font-sm;
+  color: $color-dark;
+
+  background-color: $color-white;
+  border: 1px solid $color-gray;
+  border-radius: $rounded-sm;
+
+  outline: none;
+  transition: all 0.2s ease;
+
+  &::placeholder {
+    color: rgba($color-dark, 0.5);
+  }
+
+  &:focus {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+  }
+
+  &:disabled {
+    background-color: #f3f4f6;
+    color: #9ca3af;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    border-color: $color-primary;
+  }
+}
