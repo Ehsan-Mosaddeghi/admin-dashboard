@@ -27,8 +27,8 @@ function Sidebar() {
       icon: <LuShoppingCart size={20} className={styles.sidebar__icon} />,
     },
     {
-      label: "Users",
-      to: "/users",
+      label: "Customers",
+      to: "/customers",
       icon: <LuUsers size={20} className={styles.sidebar__icon} />,
     },
   ];

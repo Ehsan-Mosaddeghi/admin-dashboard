@@ -4,7 +4,7 @@ import Dashboard from "@/pages/dashboard/Dashboard";
 import AppLayout from "@/components/layout/AppLayout";
 import Products from "@/pages/products/Products";
 import Orders from "@/pages/orders/Orders";
-import Users from "@/pages/users/Users";
+import Customers from "@/pages/customers/Customers";
 
 function App() {
   return (
@@ -15,7 +15,7 @@ function App() {
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="products" element={<Products />} />
           <Route path="orders" element={<Orders />} />
-          <Route path="users" element={<Users />} />
+          <Route path="customers" element={<Customers />} />
         </Route>
       </Routes>
     </BrowserRouter>
