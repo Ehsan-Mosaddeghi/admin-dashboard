@@ -101,8 +101,6 @@ npm install
 npm run dev
 ```
 
-> Replace `<repo-name>` with your repository name. If your project uses a different start script (for example `npm start`), update the last command.
-
 ## Project Structure
 
 ```
@@ -116,8 +114,6 @@ src/
 ├── styles/       # Sass files
 └── App.jsx
 ```
-
-> Adjust this tree to match your actual folders.
 
 ## Roadmap
 
