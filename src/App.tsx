@@ -5,12 +5,19 @@ import AppLayout from "@/components/layout/AppLayout";
 import Products from "@/pages/products/Products";
 import Orders from "@/pages/orders/Orders";
 import Customers from "@/pages/customers/Customers";
+import ProtectedRoute from "@/components/layout/ProtectedRoute";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<AppLayout />}>
+        <Route
+          element={
+            <ProtectedRoute>
+              <AppLayout />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<Dashboard />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="products" element={<Products />} />

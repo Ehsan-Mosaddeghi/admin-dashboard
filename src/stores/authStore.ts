@@ -7,7 +7,7 @@ type AuthState = {
   isLoading: boolean;
 };
 
-const useAuthStore = create<AuthState>((set) => ({
+export const useAuthStore = create<AuthState>((set) => ({
   session: null,
   isLoading: true,
 }));
