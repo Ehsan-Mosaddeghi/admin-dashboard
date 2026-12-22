@@ -1,0 +1,65 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins";
+
+.login {
+  display: grid;
+  width: 100%;
+  min-height: 100svh;
+  grid-template-columns: 1fr 1fr;
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4.8rem;
+    background:
+      radial-gradient(
+        circle at top right,
+        $color-secondary 0 180px,
+        transparent 181px
+      ),
+      radial-gradient(
+        circle at top right,
+        rgba($color-primary, 0.2) 0 320px,
+        transparent 321px
+      ),
+      radial-gradient(
+        circle at top right,
+        rgba($color-primary, 0.15) 0 460px,
+        transparent 461px
+      ),
+      $color-primary-light;
+  }
+
+  &__logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+
+  &__box {
+    display: grid;
+    place-items: center;
+    padding: 3rem;
+    background: $color-primary-light;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 48rem;
+    padding: 4rem 3rem;
+    border-radius: $rounded-md;
+    background: $color-white;
+    color: $color-dark;
+  }
+}
+
+.brand__heading {
+  font-size: 4rem;
+  max-width: 12ch;
+  line-height: 1.1;
+}
+.brand__paragraph {
+  font-size: 2rem;
+}
