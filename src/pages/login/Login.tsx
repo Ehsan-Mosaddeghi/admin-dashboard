@@ -17,7 +17,7 @@ function Login() {
     register,
     handleSubmit,
     setError,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     defaultValues: { email: "", password: "" },
   });
@@ -90,8 +90,13 @@ function Login() {
             })}
             error={errors.password?.message}
           />
-          <Button type="submit" variant="secondary" size="md">
-            Log in
+          <Button
+            type="submit"
+            variant="secondary"
+            size="md"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Logging in..." : "Log in"}
           </Button>
         </form>
       </section>
