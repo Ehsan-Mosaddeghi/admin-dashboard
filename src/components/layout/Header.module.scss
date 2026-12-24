@@ -1,6 +1,8 @@
 @use "@/styles/variables" as *;
 
 .header {
+  display: flex;
   background-color: $color-light;
   padding: 2rem;
+  justify-content: end;
 }
