@@ -30,6 +30,11 @@
   outline: none;
   transition: all 0.2s ease;
 
+  &__error {
+    font-size: $font-sm;
+    color: $color-danger;
+  }
+
   &::placeholder {
     color: rgba($color-dark, 0.5);
   }
@@ -47,5 +52,9 @@
 
   &:focus-visible {
     border-color: $color-primary;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: $color-danger;
   }
 }
