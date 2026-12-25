@@ -8,8 +8,6 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
   const session = useAuthStore((state) => state.session);
   const isLoading = useAuthStore((state) => state.isLoading);
 
-  console.log(isLoading);
-
   if (isLoading)
     return (
       <div className={styles["page-loader"]} role="status" aria-label="Loading">

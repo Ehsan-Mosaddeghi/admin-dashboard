@@ -1,9 +1,11 @@
-import Input from "@/components/ui/Input/Input";
-import styles from "./Login.module.scss";
-import Button from "@/components/ui/Button/Button";
+import toast from "react-hot-toast";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import supabase from "@/lib/supabase";
 import { useNavigate } from "react-router";
+
+import Input from "@/components/ui/Input/Input";
+import Button from "@/components/ui/Button/Button";
+import styles from "./Login.module.scss";
 
 type FormValues = {
   email: string;
@@ -16,7 +18,6 @@ function Login() {
   const {
     register,
     handleSubmit,
-    setError,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     defaultValues: { email: "", password: "" },
@@ -29,14 +30,15 @@ function Login() {
     });
 
     if (error) {
-      setError("root", {
-        message:
-          error.code === "invalid_credentials"
-            ? "Email or password is wrong"
-            : "Something went wrong. Please try agains",
-      });
+      toast.error(
+        error.code === "invalid_credentials"
+          ? "Email or password is wrong"
+          : "Something went wrong. Please try again",
+      );
+      return;
     }
 
+    toast.success("Welcome back! You're now logged in.");
     navigate("/dashboard", { replace: true });
   };
 
