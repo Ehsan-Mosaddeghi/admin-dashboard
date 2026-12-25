@@ -1,8 +1,9 @@
 import toast from "react-hot-toast";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import supabase from "@/lib/supabase";
-import { useNavigate } from "react-router";
+import { Navigate, useNavigate } from "react-router";
 
+import supabase from "@/lib/supabase";
+import { useAuthStore } from "@/stores/authStore";
 import Input from "@/components/ui/Input/Input";
 import Button from "@/components/ui/Button/Button";
 import styles from "./Login.module.scss";
@@ -14,6 +15,7 @@ type FormValues = {
 
 function Login() {
   const navigate = useNavigate();
+  const session = useAuthStore((state) => state.session);
 
   const {
     register,
@@ -22,6 +24,8 @@ function Login() {
   } = useForm<FormValues>({
     defaultValues: { email: "", password: "" },
   });
+
+  if (session) return <Navigate to="/" replace />;
 
   const onSubmit: SubmitHandler<FormValues> = async ({ email, password }) => {
     const { error } = await supabase.auth.signInWithPassword({

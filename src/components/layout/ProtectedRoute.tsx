@@ -15,7 +15,7 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
       </div>
     );
 
-  if (!session) return <Navigate to="login" replace />;
+  if (!session) return <Navigate to="/login" replace />;
 
   return children;
 }
