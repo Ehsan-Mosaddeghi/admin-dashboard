@@ -7,6 +7,6 @@ export type Column<T> = {
 };
 
 export type TableProps<T> = {
-  data: T[];
+  data: T[] | null;
   columns: Column<T>[];
 };

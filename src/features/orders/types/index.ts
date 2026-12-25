@@ -1,11 +1,11 @@
-import type { Product } from "@/features/products/types";
+// import type { Product } from "@/features/products/types";
 
 export type Order = {
-  discountedTotal: number;
   id: number;
-  products: Product[];
+  customer_name: string;
+  customer_id: string;
   total: number;
-  totalProducts: number;
-  totalQuantity: number;
-  userId: number;
+  status: string;
+  created_at: string;
+  order_number: number;
 };

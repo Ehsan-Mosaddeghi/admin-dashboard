@@ -1,19 +1,9 @@
 import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import OrdersTable from "@/features/orders/components/OrdersTable/OrdersTable";
-import { useEffect, useState } from "react";
+import { useOrders } from "@/hooks/useOrders";
 
 function Orders() {
-  const [orders, setOrders] = useState([]);
-
-  useEffect(() => {
-    const init = async () => {
-      const res = await fetch("https://dummyjson.com/carts");
-      const json = await res.json();
-      console.log(json);
-      setOrders(json.carts);
-    };
-    init();
-  }, []);
+  const { orders } = useOrders();
 
   return (
     <>

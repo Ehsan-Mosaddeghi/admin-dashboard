@@ -5,7 +5,7 @@ import type { Column } from "@/components/ui/Table/Table.types";
 import Button from "@/components/ui/Button/Button";
 import { LuEllipsisVertical } from "react-icons/lu";
 
-function OrdersTable({ orders }: { orders: Order[] }) {
+function OrdersTable({ orders }: { orders: Order[] | null }) {
   const columns: Column<Order>[] = [
     {
       id: "orderId",
@@ -13,14 +13,14 @@ function OrdersTable({ orders }: { orders: Order[] }) {
       cell: (order) => order.id,
     },
     {
-      id: "userId",
-      header: "User Id",
-      cell: (order) => order.userId,
+      id: "customerId",
+      header: "Customer Id",
+      cell: (order) => order.customer_id,
     },
     {
       id: "totalProducts",
       header: "Total Products",
-      cell: (order) => order.totalProducts,
+      cell: (order) => order.order_number,
     },
     {
       id: "totalPrice",
@@ -28,9 +28,9 @@ function OrdersTable({ orders }: { orders: Order[] }) {
       cell: (order) => `$${order.total}`,
     },
     {
-      id: "discountedTotalPrice",
-      header: "Discounted Total Price",
-      cell: (order) => `$${order.discountedTotal}`,
+      id: "status",
+      header: "Status",
+      cell: (order) => `${order.status}`,
     },
     {
       id: "actions",

@@ -13,7 +13,7 @@ function Table<T extends { id: number | string }>({
     );
   });
 
-  const renderedRows = data.map((row) => {
+  const renderedRows = data?.map((row) => {
     return (
       <tr key={row.id} className={styles.table__row}>
         {columns.map((column) => {
