@@ -36,9 +36,9 @@ This dashboard is the back-office side of an online store. The goal is a clean, 
 | Project setup and structure                | ✅ Done        |
 | Sidebar and page layouts                   | ✅ Done        |
 | Reusable Table component                   | ✅ Done        |
-| Routing (dynamic, nested, protected)       | 🔨 In progress |
-| Zustand stores                             | 🔨 In progress |
-| Forms and validation                       | ⏳ Planned     |
+| Routing (dynamic, nested, protected)       | ✅ Done |
+| Zustand stores                             | ✅ Done |
+| Forms and validation                       | ✅ Done     |
 | API integration (loading and error states) | ⏳ Planned     |
 | Responsive polish                          | ⏳ Planned     |
 
@@ -120,9 +120,9 @@ src/
 - [x] Project setup
 - [x] Sidebar and layouts
 - [x] Reusable Table component
-- [ ] Routing with protected routes
-- [ ] Zustand stores for global state
-- [ ] Forms and validation
+- [x] Routing with protected routes
+- [x] Zustand stores for global state
+- [x] Forms and validation
 - [ ] API integration with loading and error states
 - [ ] Responsive design polish
 - [ ] Deployment
