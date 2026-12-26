@@ -4,6 +4,7 @@ import styles from "./Table.module.scss";
 function Table<T extends { id: number | string }>({
   data,
   columns,
+  emptyText = "No data yet.",
 }: TableProps<T>) {
   const renderedHeaders = columns.map((column) => {
     return (
@@ -33,7 +34,17 @@ function Table<T extends { id: number | string }>({
           <tr className={styles["table__header-row"]}>{renderedHeaders}</tr>
         </thead>
 
-        <tbody className={styles.table__body}>{renderedRows}</tbody>
+        <tbody className={styles.table__body}>
+          {data?.length ? (
+            renderedRows
+          ) : (
+            <tr>
+              <td colSpan={columns.length} className={styles.table__empty}>
+                {emptyText}
+              </td>
+            </tr>
+          )}
+        </tbody>
       </table>
     </div>
   );

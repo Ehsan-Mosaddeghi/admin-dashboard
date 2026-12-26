@@ -9,28 +9,28 @@ function OrdersTable({ orders }: { orders: Order[] | null }) {
   const columns: Column<Order>[] = [
     {
       id: "orderId",
-      header: "Order Id",
-      cell: (order) => order.id,
+      header: "ID",
+      cell: (order) => order.id.split("-", 1).concat("..."),
     },
     {
-      id: "customerId",
-      header: "Customer Id",
-      cell: (order) => order.customer_id,
+      id: "customer",
+      header: "Customer",
+      cell: (order) => order.customers.full_name,
     },
     {
-      id: "totalProducts",
-      header: "Total Products",
-      cell: (order) => order.order_number,
-    },
-    {
-      id: "totalPrice",
-      header: "Total Price",
+      id: "total",
+      header: "Total",
       cell: (order) => `$${order.total}`,
     },
     {
       id: "status",
       header: "Status",
-      cell: (order) => `${order.status}`,
+      cell: (order) => order.status,
+    },
+    {
+      id: "date",
+      header: "Date",
+      cell: (order) => new Date(order.created_at).toLocaleDateString(),
     },
     {
       id: "actions",
@@ -47,7 +47,7 @@ function OrdersTable({ orders }: { orders: Order[] | null }) {
     },
   ];
 
-  return <Table columns={columns} data={orders} />;
+  return <Table columns={columns} data={orders} emptyText="No orders yet." />;
 }
 
 export default OrdersTable;
