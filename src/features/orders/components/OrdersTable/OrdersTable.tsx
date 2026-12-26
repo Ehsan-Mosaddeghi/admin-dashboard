@@ -4,7 +4,7 @@ import type { Order } from "@/features/orders/types";
 import type { Column } from "@/components/ui/Table/Table.types";
 import Button from "@/components/ui/Button/Button";
 import Table from "@/components/ui/Table/Table";
-import OrderStatusBadge from "@/features/orders/components/OrderStatusbBadge/OrdersStatusBadge";
+import OrderStatusBadge from "@/features/orders/components/OrderStatusBadge/OrdersStatusBadge";
 
 function OrdersTable({ orders }: { orders: Order[] | null }) {
   const columns: Column<Order>[] = [
