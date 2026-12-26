@@ -1,0 +1,40 @@
+@use "sass:color";
+@use "@/styles/variables" as *;
+
+$tones: (
+  warning: $color-warning,
+  primary: $color-primary,
+  info: $color-info,
+  success: $color-success,
+  destructive: $color-danger,
+  neutral: $color-neutral,
+);
+
+.badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: $rounded-full;
+  font-weight: 500;
+  text-transform: capitalize;
+
+  @each $name, $tone in $tones {
+    &--#{$name} {
+      background: color.mix($tone, $color-white, 15%);
+      color: color.mix($tone, $color-dark, 50%);
+    }
+  }
+
+  // SIZE
+  &--sm {
+    font-size: $font-xs;
+  }
+  &--md {
+    font-size: $font-sm;
+  }
+  &--lg {
+    font-size: $font-md;
+  }
+  &--xl {
+    font-size: $font-lg;
+  }
+}

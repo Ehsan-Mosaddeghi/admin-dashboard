@@ -1,9 +1,10 @@
-import Table from "@/components/ui/Table/Table";
+import { LuEllipsisVertical } from "react-icons/lu";
 
 import type { Order } from "@/features/orders/types";
 import type { Column } from "@/components/ui/Table/Table.types";
 import Button from "@/components/ui/Button/Button";
-import { LuEllipsisVertical } from "react-icons/lu";
+import Table from "@/components/ui/Table/Table";
+import OrderStatusBadge from "@/features/orders/components/OrderStatusbBadge/OrdersStatusBadge";
 
 function OrdersTable({ orders }: { orders: Order[] | null }) {
   const columns: Column<Order>[] = [
@@ -25,7 +26,7 @@ function OrdersTable({ orders }: { orders: Order[] | null }) {
     {
       id: "status",
       header: "Status",
-      cell: (order) => order.status,
+      cell: (order) => <OrderStatusBadge status={order.status} />,
     },
     {
       id: "date",
