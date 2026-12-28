@@ -6,7 +6,7 @@
   border-radius: $rounded-sm;
   cursor: pointer;
   gap: $space-md;
-  border: inherit;
+  border: none;
   background-color: inherit;
   transition: all 0.2s;
   font-family: inherit;
@@ -73,6 +73,16 @@
   &--xl {
     padding: 0.7rem 2rem;
     font-size: $font-xl;
+  }
+
+  &--icon-sm {
+    padding: 0.4rem;
+  }
+  &--icon-md {
+    padding: 0.6rem;
+  }
+  &--icon-lg {
+    padding: 0.8rem;
   }
 
   &:disabled {

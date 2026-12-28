@@ -12,7 +12,12 @@ export default function OrderActions({ order }: { order: Order }) {
       <Modal>
         <Menu.Root>
           <Menu.Trigger asChild>
-            <Button type="button" variant="ghost" aria-label="Row actions">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Row actions"
+            >
               <LuEllipsisVertical size={18} />
             </Button>
           </Menu.Trigger>
@@ -39,11 +44,11 @@ export default function OrderActions({ order }: { order: Order }) {
             Delete the order with this ID: {order.id}?
             <Modal.Footer>
               <Modal.Close>
-                <Button variant="destructive" size="md">
+                <Button variant="ghost" size="md">
                   Cancel
                 </Button>
               </Modal.Close>
-              <Button variant="primary" size="md">
+              <Button variant="destructive" size="md">
                 Delete
               </Button>
             </Modal.Footer>

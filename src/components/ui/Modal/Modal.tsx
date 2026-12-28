@@ -72,7 +72,7 @@ function Header({ children }: { children: ReactNode }) {
   return (
     <div className={styles.modal__header}>
       <h2 className="heading-secondary">{children}</h2>
-      <Button onClick={close} variant="ghost" aria-label="Close">
+      <Button onClick={close} variant="ghost" size="icon-sm" aria-label="Close">
         <LuX size={20} />
       </Button>
     </div>
