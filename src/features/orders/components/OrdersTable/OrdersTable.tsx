@@ -1,10 +1,8 @@
-import { LuEllipsisVertical } from "react-icons/lu";
-
 import type { Order } from "@/features/orders/types";
 import type { Column } from "@/components/ui/Table/Table.types";
 import Table from "@/components/ui/Table/Table";
 import OrderStatusBadge from "@/features/orders/components/OrderStatusBadge/OrdersStatusBadge";
-import RowActions from "@/components/ui/RowActions/RowActions";
+import OrderActions from "@/features/orders/components/OrderActions/OrderActions";
 
 function OrdersTable({ orders }: { orders: Order[] | null }) {
   const columns: Column<Order>[] = [
@@ -36,19 +34,15 @@ function OrdersTable({ orders }: { orders: Order[] | null }) {
     {
       id: "actions",
       header: "",
-      cell: () => (
-        <RowActions
-          icon={<LuEllipsisVertical size={18} />}
-          actions={[
-            { label: "Details", onClick: () => console.log("detail clicked") },
-            { label: "Delete", onClick: () => console.log("delete clicked") },
-          ]}
-        />
-      ),
+      cell: (order) => <OrderActions order={order} />,
     },
   ];
 
-  return <Table columns={columns} data={orders} emptyText="No orders yet." />;
+  return (
+    <>
+      <Table columns={columns} data={orders} emptyText="No orders yet." />;
+    </>
+  );
 }
 
 export default OrdersTable;

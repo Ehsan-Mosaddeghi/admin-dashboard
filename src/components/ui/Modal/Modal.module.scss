@@ -34,7 +34,7 @@
   &__footer {
     display: flex;
     gap: $space-sm;
-    align-self: end;
+    justify-content: end;
   }
 }
 
