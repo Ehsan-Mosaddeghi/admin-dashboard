@@ -5,30 +5,36 @@ import Modal from "@/components/ui/Modal/Modal";
 
 function CreateProductForm() {
   return (
-    <form className={styles.form__container}>
-      <Input
-        id="product-title"
-        placeholder="Write product title"
-        label="Product Title"
-      />
-      <Input
-        id="product-brand"
-        placeholder="Write product brand"
-        label="Product Brand"
-      />
-      <Input id="product-price" placeholder="$00.0" label="Product Price" />
+    <>
+      <Modal.Header>New Product</Modal.Header>
 
-      <div className={styles["form__btn-container"]}>
-        <Modal.Close>
-          <Button size="md" variant="destructive">
-            Cancel
-          </Button>
-        </Modal.Close>
-        <Button size="md" variant="primary">
-          Submit
-        </Button>
-      </div>
-    </form>
+      <Modal.Body>
+        <form className={styles.form__container}>
+          <Input
+            id="product-title"
+            placeholder="Write product title"
+            label="Product Title"
+          />
+          <Input
+            id="product-brand"
+            placeholder="Write product brand"
+            label="Product Brand"
+          />
+          <Input id="product-price" placeholder="$00.0" label="Product Price" />
+
+          <Modal.Footer>
+            <Modal.Close>
+              <Button size="md" variant="destructive">
+                Cancel
+              </Button>
+            </Modal.Close>
+            <Button size="md" variant="primary">
+              Submit
+            </Button>
+          </Modal.Footer>
+        </form>
+      </Modal.Body>
+    </>
   );
 }
 

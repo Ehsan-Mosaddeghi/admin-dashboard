@@ -31,7 +31,7 @@ function Products() {
               Add New Product
             </Button>
           </Modal.Open>
-          <Modal.Window name="product-form" title="New Product">
+          <Modal.Window name="product-form">
             <CreateProductForm />
           </Modal.Window>
         </Modal>

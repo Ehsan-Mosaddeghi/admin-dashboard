@@ -9,4 +9,4 @@ export type ModalContextValue = {
 
 export type OpenProps = ComponentProps<typeof Slot> & { opens: string };
 
-export type WindowProps = { children: ReactNode; name: string; title: string };
+export type WindowProps = { children: ReactNode; name: string };

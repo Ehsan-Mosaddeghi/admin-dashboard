@@ -49,7 +49,7 @@ function Close({ ...props }: ComponentProps<typeof Slot>) {
   return <Slot {...props} onClick={() => close()} />;
 }
 
-function Window({ children, name, title }: WindowProps) {
+function Window({ children, name }: WindowProps) {
   const { openName, close } = useModal();
 
   const ref = useOutsideClick(close);
@@ -59,22 +59,39 @@ function Window({ children, name, title }: WindowProps) {
   return createPortal(
     <div className={styles.overlay}>
       <div className={styles.modal} ref={ref}>
-        <div className={styles.modal__header}>
-          <h2 className="heading-secondary">{title}</h2>
-          <Button onClick={close} variant="ghost">
-            <LuX size={20} />
-          </Button>
-        </div>
-
-        <div className={styles.modal__content}>{children}</div>
+        {children}
       </div>
     </div>,
     document.body,
   );
 }
 
+function Header({ children }: { children: ReactNode }) {
+  const { close } = useModal();
+
+  return (
+    <div className={styles.modal__header}>
+      <h2 className="heading-secondary">{children}</h2>
+      <Button onClick={close} variant="ghost" aria-label="Close">
+        <LuX size={20} />
+      </Button>
+    </div>
+  );
+}
+
+function Body({ children }: { children: ReactNode }) {
+  return <div className={styles.modal__content}>{children}</div>;
+}
+
+function Footer({ children }: { children: ReactNode }) {
+  return <div className={styles.modal__footer}>{children}</div>;
+}
+
 Modal.Open = Open;
 Modal.Close = Close;
 Modal.Window = Window;
+Modal.Header = Header;
+Modal.Body = Body;
+Modal.Footer = Footer;
 
 export default Modal;

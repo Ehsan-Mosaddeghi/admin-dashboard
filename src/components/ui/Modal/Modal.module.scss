@@ -30,6 +30,12 @@
   &__content {
     padding: 2rem;
   }
+
+  &__footer {
+    display: flex;
+    gap: $space-sm;
+    align-self: end;
+  }
 }
 
 @keyframes visible {
