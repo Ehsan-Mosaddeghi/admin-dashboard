@@ -1,12 +1,9 @@
 import Input from "@/components/ui/Input/Input";
 import styles from "./CreateProductForm.module.scss";
 import Button from "@/components/ui/Button/Button";
+import Modal from "@/components/ui/Modal/Modal";
 
-type CreateProductFormProps = {
-  onClose: () => void;
-};
-
-function CreateProductForm({ onClose }: CreateProductFormProps) {
+function CreateProductForm() {
   return (
     <form className={styles.form__container}>
       <Input
@@ -22,9 +19,11 @@ function CreateProductForm({ onClose }: CreateProductFormProps) {
       <Input id="product-price" placeholder="$00.0" label="Product Price" />
 
       <div className={styles["form__btn-container"]}>
-        <Button size="md" variant="destructive" onClick={onClose}>
-          Cancel
-        </Button>
+        <Modal.Close>
+          <Button size="md" variant="destructive">
+            Cancel
+          </Button>
+        </Modal.Close>
         <Button size="md" variant="primary">
           Submit
         </Button>

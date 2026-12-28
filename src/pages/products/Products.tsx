@@ -8,11 +8,6 @@ import Modal from "@/components/ui/Modal/Modal";
 
 function Products() {
   const [products, setProducts] = useState([]);
-  const [showModal, setShowModal] = useState(false);
-
-  const handleCloseModal = () => {
-    setShowModal(false);
-  };
 
   useEffect(() => {
     const init = async () => {
@@ -30,15 +25,19 @@ function Products() {
         title="Products"
         description="Here you can show products, delete and edit them"
       >
-        <Button size="md" variant="outline" onClick={() => setShowModal(true)}>
-          Add New Product
-        </Button>
+        <Modal>
+          <Modal.Open opens="product-form">
+            <Button size="md" variant="outline">
+              Add New Product
+            </Button>
+          </Modal.Open>
+          <Modal.Window name="product-form" title="New Product">
+            <CreateProductForm />
+          </Modal.Window>
+        </Modal>
       </PageHeader>
-      <ProductsTable products={products} />
 
-      <Modal title="New Product" isOpen={showModal} onClose={handleCloseModal}>
-        <CreateProductForm onClose={handleCloseModal} />
-      </Modal>
+      <ProductsTable products={products} />
     </>
   );
 }
