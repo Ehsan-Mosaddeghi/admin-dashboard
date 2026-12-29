@@ -3,8 +3,9 @@ import { LuEllipsisVertical } from "react-icons/lu";
 
 import Button from "@/components/ui/Button/Button";
 import Modal from "@/components/ui/Modal/Modal";
-import styles from "@/components/ui/RowActions/RowActions.module.scss";
+import styles from "./OrderActions.module.scss";
 import type { Order } from "@/features/orders/types";
+import clsx from "clsx";
 
 export default function OrderActions({ order }: { order: Order }) {
   return (
@@ -32,24 +33,26 @@ export default function OrderActions({ order }: { order: Order }) {
               </Menu.Item>
 
               <Modal.Open opens="delete">
-                <Menu.Item className={styles.menu__item}>Delete</Menu.Item>
+                <Menu.Item
+                  className={clsx(
+                    styles.menu__item,
+                    styles[`menu__item--destructive`],
+                  )}
+                >
+                  Cancel Order
+                </Menu.Item>
               </Modal.Open>
             </Menu.Content>
           </Menu.Portal>
         </Menu.Root>
 
         <Modal.Window name="delete">
-          <Modal.Header>Delete order</Modal.Header>
+          <Modal.Header>Cancel Order</Modal.Header>
           <Modal.Body>
-            Delete the order with this ID: {order.id}?
+            Cancel the order with this ID: {order.id}?
             <Modal.Footer>
-              <Modal.Close>
-                <Button variant="ghost" size="md">
-                  Cancel
-                </Button>
-              </Modal.Close>
               <Button variant="destructive" size="md">
-                Delete
+                Cancel Order
               </Button>
             </Modal.Footer>
           </Modal.Body>

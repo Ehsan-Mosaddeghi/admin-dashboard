@@ -41,3 +41,14 @@ export const deleteOrder = async (id: string) => {
 
   if (error) throw error;
 };
+
+export const cancelOrder = async (id: string) => {
+  const { error } = await supabase
+    .from("orders")
+    .update({ status: "cancelled" })
+    .eq("id", id)
+    .select()
+    .single();
+
+  if (error) throw error;
+};
