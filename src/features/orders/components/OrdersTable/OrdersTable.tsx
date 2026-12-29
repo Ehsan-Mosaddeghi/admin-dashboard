@@ -36,11 +36,6 @@ function OrdersTable({ orders }: { orders?: Order[] | null }) {
       cell: (order) => new Date(order.created_at).toLocaleDateString(),
     },
     {
-      id: "actions",
-      header: "",
-      cell: (order) => <OrderActions order={order} />,
-    },
-    {
       id: "detail",
       header: "",
       cell: (order) => (
@@ -48,6 +43,11 @@ function OrdersTable({ orders }: { orders?: Order[] | null }) {
           Detail
         </Link>
       ),
+    },
+    {
+      id: "actions",
+      header: "",
+      cell: (order) => <OrderActions order={order} />,
     },
   ];
 
