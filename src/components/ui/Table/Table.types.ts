@@ -7,7 +7,8 @@ export type Column<T> = {
 };
 
 export type TableProps<T> = {
-  data: T[] | null;
+  data?: T[] | null;
+  isPending?: boolean;
   columns: Column<T>[];
   emptyText?: string;
 };

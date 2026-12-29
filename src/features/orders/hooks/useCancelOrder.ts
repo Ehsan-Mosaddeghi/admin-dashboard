@@ -1,26 +1,20 @@
 import { cancelOrder } from "@/services/orders";
-import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 
 export function useCancelOrder() {
-  const [cancellingId, setCancellingId] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
-  const cancel = async (id: string, onSuccess?: () => void) => {
-    setCancellingId(id);
-
-    try {
-      await cancelOrder(id);
+  const { mutate: cancelOrderFn, isPending: isCancelling } = useMutation({
+    mutationFn: cancelOrder,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["orders"],
+      });
       toast.success("Order cancelled.");
-      onSuccess?.();
-      return true;
-    } catch (err) {
-      console.error(err);
-      toast.error("Could not cancel order.");
-      return false;
-    } finally {
-      setCancellingId(null);
-    }
-  };
+    },
+    onError: (error) => toast.error(error.message),
+  });
 
-  return { cancellingId, cancel };
+  return { cancelOrderFn, isCancelling };
 }

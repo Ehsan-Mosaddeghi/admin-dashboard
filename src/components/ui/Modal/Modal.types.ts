@@ -1,5 +1,5 @@
 import type { Slot } from "@radix-ui/react-slot";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ReactElement } from "react";
 
 export type ModalContextValue = {
   openName: string;
@@ -9,4 +9,7 @@ export type ModalContextValue = {
 
 export type OpenProps = ComponentProps<typeof Slot> & { opens: string };
 
-export type WindowProps = { children: ReactNode; name: string };
+export type WindowProps = {
+  name: string;
+  children: ReactElement<{ onCloseModal?: () => void }>;
+};

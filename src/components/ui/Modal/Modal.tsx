@@ -1,8 +1,8 @@
 import {
+  cloneElement,
   createContext,
   useContext,
   useState,
-  type ComponentProps,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
@@ -43,12 +43,6 @@ function Open({ opens, ...props }: OpenProps) {
   return <Slot {...props} onClick={() => setOpenName(opens)} />;
 }
 
-function Close({ ...props }: ComponentProps<typeof Slot>) {
-  const { close } = useModal();
-
-  return <Slot {...props} onClick={() => close()} />;
-}
-
 function Window({ children, name }: WindowProps) {
   const { openName, close } = useModal();
 
@@ -59,7 +53,7 @@ function Window({ children, name }: WindowProps) {
   return createPortal(
     <div className={styles.overlay}>
       <div className={styles.modal} ref={ref}>
-        {children}
+        {cloneElement(children, { onCloseModal: close })}
       </div>
     </div>,
     document.body,
@@ -88,7 +82,6 @@ function Footer({ children }: { children: ReactNode }) {
 }
 
 Modal.Open = Open;
-Modal.Close = Close;
 Modal.Window = Window;
 Modal.Header = Header;
 Modal.Body = Body;
