@@ -11,7 +11,7 @@ export const getOrders = async () => {
   return data;
 };
 
-export const getOrder = async (id: string) => {
+export const getOrder = async (id?: string) => {
   const { data, error } = await supabase
     .from("orders")
     .select("*")
