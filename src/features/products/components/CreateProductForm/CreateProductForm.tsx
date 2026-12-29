@@ -3,7 +3,11 @@ import styles from "./CreateProductForm.module.scss";
 import Button from "@/components/ui/Button/Button";
 import Modal from "@/components/ui/Modal/Modal";
 
-function CreateProductForm() {
+type CreateProductFormProps = {
+  onCloseModal?: () => void;
+};
+
+function CreateProductForm({ onCloseModal }: CreateProductFormProps) {
   return (
     <>
       <Modal.Header>New Product</Modal.Header>
@@ -23,11 +27,14 @@ function CreateProductForm() {
           <Input id="product-price" placeholder="$00.0" label="Product Price" />
 
           <Modal.Footer>
-            <Modal.Close>
-              <Button size="md" variant="destructive">
-                Cancel
-              </Button>
-            </Modal.Close>
+            <Button
+              type="button"
+              size="md"
+              variant="destructive"
+              onClick={onCloseModal}
+            >
+              Cancel
+            </Button>
             <Button size="md" variant="primary">
               Submit
             </Button>

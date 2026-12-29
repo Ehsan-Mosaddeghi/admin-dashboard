@@ -3,8 +3,11 @@ import type { Column } from "@/components/ui/Table/Table.types";
 import Table from "@/components/ui/Table/Table";
 import OrderStatusBadge from "@/features/orders/components/OrderStatusBadge/OrdersStatusBadge";
 import OrderActions from "@/features/orders/components/OrderActions/OrderActions";
+import { useOrders } from "@/features/orders/hooks/useOrders";
 
-function OrdersTable({ orders }: { orders: Order[] | null }) {
+function OrdersTable({ orders }: { orders?: Order[] | null }) {
+  const { isPending } = useOrders();
+
   const columns: Column<Order>[] = [
     {
       id: "orderId",
@@ -39,9 +42,12 @@ function OrdersTable({ orders }: { orders: Order[] | null }) {
   ];
 
   return (
-    <>
-      <Table columns={columns} data={orders} emptyText="No orders yet." />;
-    </>
+    <Table
+      columns={columns}
+      data={orders}
+      isPending={isPending}
+      emptyText="No orders yet."
+    />
   );
 }
 

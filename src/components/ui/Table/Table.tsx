@@ -3,6 +3,7 @@ import styles from "./Table.module.scss";
 
 function Table<T extends { id: number | string }>({
   data,
+  isPending,
   columns,
   emptyText = "No data yet.",
 }: TableProps<T>) {
@@ -35,7 +36,13 @@ function Table<T extends { id: number | string }>({
         </thead>
 
         <tbody className={styles.table__body}>
-          {data?.length ? (
+          {isPending ? (
+            <tr>
+              <td colSpan={columns.length} className={styles.table__empty}>
+                Loading...
+              </td>
+            </tr>
+          ) : data?.length ? (
             renderedRows
           ) : (
             <tr>

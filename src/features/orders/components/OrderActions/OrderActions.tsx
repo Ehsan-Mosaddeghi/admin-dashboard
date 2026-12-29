@@ -1,11 +1,12 @@
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import { LuEllipsisVertical } from "react-icons/lu";
+import clsx from "clsx";
 
 import Button from "@/components/ui/Button/Button";
 import Modal from "@/components/ui/Modal/Modal";
 import styles from "./OrderActions.module.scss";
 import type { Order } from "@/features/orders/types";
-import clsx from "clsx";
+import ConfirmCancelOrder from "@/features/orders/components/ConfirmCancelOrder/ConfirmCancelOrder";
 
 export default function OrderActions({ order }: { order: Order }) {
   return (
@@ -47,15 +48,7 @@ export default function OrderActions({ order }: { order: Order }) {
         </Menu.Root>
 
         <Modal.Window name="delete">
-          <Modal.Header>Cancel Order</Modal.Header>
-          <Modal.Body>
-            Cancel the order with this ID: {order.id}?
-            <Modal.Footer>
-              <Button variant="destructive" size="md">
-                Cancel Order
-              </Button>
-            </Modal.Footer>
-          </Modal.Body>
+          <ConfirmCancelOrder orderId={order.id} />
         </Modal.Window>
       </Modal>
     </div>
