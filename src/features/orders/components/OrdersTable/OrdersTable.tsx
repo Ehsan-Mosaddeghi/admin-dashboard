@@ -4,6 +4,7 @@ import Table from "@/components/ui/Table/Table";
 import OrderStatusBadge from "@/features/orders/components/OrderStatusBadge/OrdersStatusBadge";
 import OrderActions from "@/features/orders/components/OrderActions/OrderActions";
 import { useOrders } from "@/features/orders/hooks/useOrders";
+import Link from "@/components/ui/Link/Link";
 
 function OrdersTable({ orders }: { orders?: Order[] | null }) {
   const { isPending } = useOrders();
@@ -38,6 +39,15 @@ function OrdersTable({ orders }: { orders?: Order[] | null }) {
       id: "actions",
       header: "",
       cell: (order) => <OrderActions order={order} />,
+    },
+    {
+      id: "detail",
+      header: "",
+      cell: (order) => (
+        <Link variant="default" to={`/orders/${order.id}`}>
+          Detail
+        </Link>
+      ),
     },
   ];
 

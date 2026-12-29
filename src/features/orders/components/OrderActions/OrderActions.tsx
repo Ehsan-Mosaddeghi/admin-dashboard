@@ -10,7 +10,7 @@ import ConfirmCancelOrder from "@/features/orders/components/ConfirmCancelOrder/
 
 export default function OrderActions({ order }: { order: Order }) {
   return (
-    <div onClick={(e) => e.stopPropagation()}>
+    <div>
       <Modal>
         <Menu.Root>
           <Menu.Trigger asChild>
@@ -26,13 +26,6 @@ export default function OrderActions({ order }: { order: Order }) {
 
           <Menu.Portal>
             <Menu.Content className={styles.menu} align="end">
-              <Menu.Item
-                className={styles.menu__item}
-                onSelect={() => console.log("details", order.id)}
-              >
-                Details
-              </Menu.Item>
-
               <Modal.Open opens="delete">
                 <Menu.Item
                   className={clsx(

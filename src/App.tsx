@@ -10,6 +10,7 @@ import Orders from "@/pages/orders/Orders";
 import Customers from "@/pages/customers/Customers";
 import ProtectedRoute from "@/components/layout/ProtectedRoute";
 import Login from "@/pages/login/Login";
+import Order from "@/pages/order/Order";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -34,6 +35,7 @@ function App() {
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="products" element={<Products />} />
             <Route path="orders" element={<Orders />} />
+            <Route path="orders/:orderId" element={<Order />} />
             <Route path="customers" element={<Customers />} />
           </Route>
 
