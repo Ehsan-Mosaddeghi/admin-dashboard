@@ -12,7 +12,7 @@ function PageHeader({ title, description, children }: PageHeaderProps) {
   return (
     <div className={`${styles.header} u-margin-bottom-md`}>
       <div className={styles["content-box"]}>
-        <Button variant="ghost" size="sm" onClick={() => navigate(-1)}>
+        <Button variant="ghost" size="icon-sm" onClick={() => navigate(-1)}>
           <LuArrowLeft size={18} />
         </Button>
         <div>

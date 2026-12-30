@@ -1,0 +1,133 @@
+@use "@/styles/variables" as *;
+
+.order-details__message {
+  color: $color-muted;
+}
+
+.order-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: $space-lg;
+  margin-bottom: 2.4rem;
+}
+
+.order-summary__label {
+  font-size: 13px;
+  color: $color-muted;
+}
+
+.order-summary__value {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.order-detail {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: $space-lg;
+  align-items: start;
+}
+
+.order-detail__panel {
+  background: $color-white;
+  border: 1px solid $color-gray;
+  border-radius: $rounded-lg;
+  padding: 2rem;
+}
+
+.order-detail__panel-title {
+  font-size: $font-md;
+  font-weight: 600;
+  margin: 0 0 1.6rem;
+}
+
+.order-table__wrapper {
+  overflow-x: auto;
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-sm;
+
+  th {
+    text-align: left;
+    font-size: $font-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $color-muted;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid $color-gray;
+  }
+
+  td {
+    padding: 1.2rem;
+    border-bottom: 1px solid $color-gray;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.order-table__product {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.order-table__product-name {
+  font-weight: 500;
+}
+
+.order-table__product-id {
+  font-size: $font-xs;
+  color: $color-muted;
+}
+
+.order-totals {
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid $color-gray;
+}
+
+.order-totals__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: $font-sm;
+  color: $color-muted;
+  padding: 0 1.2rem;
+}
+
+.order-totals__row--grand {
+  font-size: $font-md;
+  font-weight: 700;
+  color: $color-dark;
+}
+
+.order-customer__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid $color-gray;
+  font-size: $font-sm;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.order-customer__label {
+  color: $color-muted;
+}
+
+.order-customer__value--copyable {
+  color: $color-primary;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

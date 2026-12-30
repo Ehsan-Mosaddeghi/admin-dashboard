@@ -1,0 +1,11 @@
+@use "@/styles/variables" as *;
+
+.card {
+  background: $color-white;
+  border: 1px solid $color-gray;
+  border-radius: $rounded-lg;
+  padding: 1.6rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

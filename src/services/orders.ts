@@ -14,7 +14,7 @@ export const getOrders = async () => {
 export const getOrder = async (id?: string) => {
   const { data, error } = await supabase
     .from("orders")
-    .select("*")
+    .select("*, order_items(*)")
     .eq("id", id)
     .single();
 
