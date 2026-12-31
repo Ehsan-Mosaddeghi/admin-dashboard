@@ -1,0 +1,8 @@
+@use "@/styles/variables" as *;
+
+.table {
+  &__img {
+    width: 5rem;
+    border-radius: $rounded-sm;
+  }
+}

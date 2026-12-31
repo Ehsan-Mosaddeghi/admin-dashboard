@@ -1,23 +1,12 @@
-import { useEffect, useState } from "react";
-
 import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import ProductsTable from "@/features/products/components/ProductsTable/ProductsTable";
 import Button from "@/components/ui/Button/Button";
 import CreateProductForm from "@/features/products/components/CreateProductForm/CreateProductForm";
 import Modal from "@/components/ui/Modal/Modal";
+import { useProducts } from "@/features/products/hooks/useProducts";
 
 function Products() {
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    const init = async () => {
-      const res = await fetch("https://dummyjson.com/products");
-      const json = await res.json();
-      console.log(json);
-      setProducts(json.products);
-    };
-    init();
-  }, []);
+  const { products } = useProducts();
 
   return (
     <>

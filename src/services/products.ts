@@ -2,7 +2,9 @@ import type { Product } from "@/features/products/types";
 import supabase from "@/lib/supabase";
 
 export const getProducts = async () => {
-  const { data, error } = await supabase.from("products").select("*");
+  const { data, error } = await supabase
+    .from("products")
+    .select("*, categories(name)");
 
   if (error) throw error;
   return data;
