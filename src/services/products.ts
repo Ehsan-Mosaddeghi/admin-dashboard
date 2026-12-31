@@ -21,6 +21,19 @@ export const getProduct = async (id: string) => {
   return data;
 };
 
+export const createProduct = async (
+  params: Omit<Product, "id" | "created_at">,
+) => {
+  const { data, error } = await supabase
+    .from("products")
+    .insert([{ ...params }])
+    .single();
+
+  if (error) throw error;
+
+  return data;
+};
+
 export const updateProduct = async (
   params: Omit<Product, "id" | "created_at">,
   id: string,

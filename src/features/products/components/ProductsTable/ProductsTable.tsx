@@ -8,8 +8,11 @@ import type { Column } from "@/components/ui/Table/Table.types";
 import type { Product } from "@/features/products/types";
 import ProductStockBadge from "@/features/products/components/ProductStockBadge/ProductStockBadge";
 import { formatCurrency } from "@/utils";
+import { useProducts } from "@/features/products/hooks/useProducts";
 
 function ProductsTable({ products }: { products?: Product[] }) {
+  const { isPending } = useProducts();
+
   const columns: Column<Product>[] = [
     {
       id: "image",
@@ -50,7 +53,7 @@ function ProductsTable({ products }: { products?: Product[] }) {
     },
   ];
 
-  return <Table data={products} columns={columns} />;
+  return <Table data={products} columns={columns} isPending={isPending} />;
 }
 
 export default ProductsTable;

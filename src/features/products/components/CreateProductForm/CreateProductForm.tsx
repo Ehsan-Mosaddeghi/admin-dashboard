@@ -15,17 +15,24 @@ function CreateProductForm({ onCloseModal }: CreateProductFormProps) {
       <Modal.Body>
         <form className={styles.form__container}>
           <Input
-            id="product-title"
-            placeholder="Write product title"
-            label="Product Title"
+            id="name"
+            placeholder="Write product name"
+            label="Product Name"
           />
           <Input
-            id="product-brand"
-            placeholder="Write product brand"
-            label="Product Brand"
+            id="category"
+            placeholder="Write product category"
+            label="Product category"
           />
-          <Input id="product-price" placeholder="$00.0" label="Product Price" />
+          <Input
+            id="description"
+            placeholder="lorem lasdpasd asdlaspdpokaks asdqw"
+            label="Product Description"
+          />
+          <Input id="price" placeholder="$0.00" label="Product Price" />
 
+          <Input id="sku" placeholder="HM-001" label="Product SKU" />
+          <Input id="stock" placeholder="150" label="Product Stock" />
           <Modal.Footer>
             <Button
               type="button"
